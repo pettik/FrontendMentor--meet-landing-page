@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/ico" sizes="32x32" href="assets/favicon-32x32.png" />
+    <meta name="description" content="Connect and collaborate with Meet: group video calls, messaging, and screen sharing across any device." />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <title>Meet landing page | Frontend Mentor</title>
   </head>
@@ -11,51 +15,49 @@
   <body>
     <!--  HEADER: LOGO section -->
     <header class="header">
-      <div class="header__info"></div>
       <div class="header__container container">
-        <a href="#" class="header__logo">
-          <img src="assets/logo.svg" alt="logo image" />
+        <a href="#" class="header__logo" aria-label="Meet home">
+          <img src="assets/logo.svg" alt="Meet" width="119" height="28" />
         </a>
       </div>
     </header>
 
     <main>
       <!--  HERO: section -->
-      <section class="hero">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__img" aria-hidden="true"></div>
         <div class="hero__container container">
-          <div class="hero__img"></div>
-          <h1>Group Chat for Everyone</h1>
+          <h1 id="hero-title">Group Chat for Everyone</h1>
           <p>Meet makes it easy to connect with others face-to-face virtually and collaborate across any device.</p>
-            <div class="hero__btns">
-              <a href="#" class="hero__btn-download btn teal">Download <span class="version">v1.3</span></a>
-              <a href="#" class="hero__btn-what btn purple">What is it?</a>
-            </div>
+          <div class="hero__btns">
+            <button type="button" class="hero__btn-download btn teal" data-download>Download <span class="version">v1.3</span></button>
+            <a href="#features" class="hero__btn-what btn purple">What is it?</a>
+          </div>
         </div>
       </section>
       <!-- CONTENT section  -->
-      <section class="content">
+      <section class="content" id="features" aria-labelledby="features-title">
         <div class="content__container container">
-          <ul class="content__imgs-features">
+          <div class="section-marker" aria-hidden="true"><span>01</span></div>
+          <ul class="content__imgs-features" role="list">
             <!-- Meet's Features -->
             <li class="content__img-wrapper">
-               <img src="assets/desktop/image-woman-in-videocall.jpg" alt="Image #1 Woman video call">
+               <img src="assets/desktop/image-woman-in-videocall.jpg" alt="Woman joining a video call on her laptop" width="510" height="484" loading="lazy">
             </li>
             <li class="content__img-wrapper">
-               <img src="assets/desktop/image-women-videochatting.jpg" alt="Image #2 Women video chatting">
+               <img src="assets/desktop/image-women-videochatting.jpg" alt="Three women video chatting on a phone" width="510" height="484" loading="lazy">
             </li>
             <li class="content__img-wrapper">
-               <img src="assets/desktop/image-men-in-meeting.jpg" alt="Image #3 MEN in meeting">
+               <img src="assets/desktop/image-men-in-meeting.jpg" alt="Colleagues collaborating in a video meeting" width="510" height="484" loading="lazy">
             </li>
             <li class="content__img-wrapper">
-               <img src="assets/desktop/image-man-texting.jpg" alt="Image #4 MAN is texting">
+               <img src="assets/desktop/image-man-texting.jpg" alt="Man sending a message on his phone" width="510" height="484" loading="lazy">
             </li>
          </ul>
 
          <div class="content__text">
-          <h2>
-            <span class="slim">Built for modern use</span>
-            Smarter meetings, all in one place
-          </h2>
+          <p class="slim">Built for modern use</p>
+          <h2 id="features-title">Smarter meetings, all in one place</h2>
           <p>Send messages, share files, show your screen, and record your meetings — all in one
             workspace. Control who can join with invite-only team access, data encryption, and data export.</p>
          </div>
@@ -64,40 +66,19 @@
     </main>
 
     <!-- FOOTER  -->
-    <footer class="footer">
+    <footer class="footer" aria-labelledby="footer-title">
+      <div class="section-marker" aria-hidden="true"><span>02</span></div>
       <div class="footer__container container">
-        <h2>Experience more together</h2>
+        <h2 id="footer-title">Experience more together</h2>
         <p>Stay connected with reliable HD meetings and unlimited one-on-one and group video sessions.</p>
-        <a href="#" class="footer__btn-download btn purple">
+        <button type="button" class="footer__btn-download btn purple" data-download>
           Download
           <span class="version">v1.3</span>
-        </a>
+        </button>
       </div>
     </footer>
 
-    <script>
- 
-      
-          const showMessage = () =>{
-
-        if(!document.body.querySelector('.show')){
-              
-              const messageInfo = document.querySelector('.header__info');
-              let messageEl = document.createElement('p');
-
-              const messageText = document.createTextNode('❗ This is just for TESTING purpose 🧪');
-              messageEl.appendChild(messageText);
-
-              messageEl.classList.add('show');
-              messageInfo.appendChild(messageEl);
-
-              setTimeout(_ => {
-               document.body.querySelector('.show').remove()
-            }, 4000)
-          }
-      }
-      
-      document.body.querySelectorAll('.btn').forEach((btn) => btn.addEventListener('click',showMessage));
-    </script>
+    <p class="download-status" role="status" aria-live="polite"></p>
+    <script src="assets/js/script.js" defer></script>
   </body>
 </html>
