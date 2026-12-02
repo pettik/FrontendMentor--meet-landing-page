@@ -30,6 +30,7 @@ body {
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.625;
+  overflow-wrap: anywhere;
 }
 
 img {
@@ -70,17 +71,19 @@ h2 {
 
 .btn {
   display: inline-flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 0.25rem;
   min-height: 3.625rem;
+  max-width: 100%;
   padding: 1rem 2.5rem;
+  padding-inline: clamp(1rem, 11vw, 2.5rem);
   border-radius: 2rem;
   color: #fff;
   font-size: 1rem;
   font-weight: 900;
   line-height: 1.625;
-  white-space: nowrap;
   cursor: pointer;
   transition: background-color 180ms ease;
 }
@@ -166,11 +169,12 @@ button:focus-visible {
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  max-width: 100%;
   margin-top: 2rem;
 }
 
 .hero__btn-what {
-  padding-inline: 1.8125rem;
+  padding-inline: clamp(1rem, 8vw, 1.8125rem);
 }
 
 .content {
