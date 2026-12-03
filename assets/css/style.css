@@ -209,6 +209,7 @@ button:focus-visible {
   border-radius: 50%;
   background-color: var(--colors-light-shady);
   color: var(--colors-gray);
+  font-size: 1rem;
   font-weight: 900;
   line-height: 1;
 }
@@ -390,9 +391,11 @@ button:focus-visible {
   }
 
   .hero__img {
+    /* Keep the portraits beside the copy as the desktop viewport narrows. */
+    --portrait-width: clamp(11.625rem, calc(50vw - 20.375rem), 24.625rem);
     position: absolute;
     top: 3.8125rem;
-    width: 94rem;
+    width: min(calc(100% + 4rem), 94rem);
     max-width: none;
     height: 22.375rem;
     background: none;
@@ -402,21 +405,22 @@ button:focus-visible {
   .hero__img::after {
     content: '';
     position: absolute;
-    width: 24.625rem;
-    height: 18.9375rem;
+    width: var(--portrait-width);
+    aspect-ratio: 394 / 303;
+    transform: translateY(-50%);
     background-size: contain;
     background-repeat: no-repeat;
   }
 
   .hero__img::before {
     left: 0;
-    top: 0;
+    top: calc(50% - 1.71875rem);
     background-image: url('../desktop/image-hero-left.png');
   }
 
   .hero__img::after {
     right: 0;
-    top: 3.4375rem;
+    top: calc(50% + 1.71875rem);
     background-image: url('../desktop/image-hero-right.png');
   }
 
@@ -454,8 +458,9 @@ button:focus-visible {
     display: grid;
     grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr) minmax(0, 0.73fr);
     gap: 1.875rem;
+    align-items: start;
     min-height: 19.25rem;
-    padding-block: 4rem;
+    padding-block: 7.25rem 6.5rem;
     text-align: left;
   }
 
@@ -468,6 +473,7 @@ button:focus-visible {
   }
 
   .footer__btn-download {
+    align-self: center;
     justify-self: end;
   }
 }
